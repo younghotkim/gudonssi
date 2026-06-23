@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.ait
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+preview.png
+mascot.png
+share-cards.png

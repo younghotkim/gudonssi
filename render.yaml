@@ -1,0 +1,17 @@
+# Render Blueprint — 그돈씨 상품 파서
+# 대시보드: New → Blueprint → 이 repo 선택하면 아래 정의대로 서비스가 생성된다.
+# NAVER 키는 보안값이라 sync:false → 대시보드에서 직접 입력한다.
+services:
+  - type: web
+    name: gudonssi-parser
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    plan: free # 512MB. Chrome 헤드리스가 빡빡하면 starter로 올리기.
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: NAVER_CLIENT_ID
+        sync: false
+      - key: NAVER_CLIENT_SECRET
+        sync: false

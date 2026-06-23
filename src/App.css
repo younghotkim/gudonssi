@@ -1,0 +1,562 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+@media (min-width: 481px) {
+  #root {
+    background-color: #ffffff !important;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+:root {
+  /* 만원권 그린 = 메인 테마 / 오만원권 골드 = 절약(지킨 돈) 강조 */
+  --gd-accent: #15a06a;
+  --gd-accent-ink: #0e7a4f;
+  --gd-accent-weak: #e3f5ec;
+  --gd-accent-line: #bfe6d2;
+  --gd-gold: #b8860b;
+
+  --gd-bg: #f2f4f6;
+  --gd-card: #ffffff;
+  --gd-fill: #f7f8fa;
+  --gd-line: #eef0f3;
+
+  --gd-ink: #191f28;
+  --gd-grey-d: #4e5968;
+  --gd-grey-m: #6b7684;
+  --gd-grey: #8b95a1;
+  --gd-grey-l: #c9cdd2;
+
+  --gd-r-card: 24px;
+  --gd-r-inner: 16px;
+
+  --gd-font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--gd-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.gd-app {
+  min-height: 100vh;
+  background: var(--gd-bg);
+  padding-bottom: 48px;
+  font-family: var(--gd-font);
+  color: var(--gd-ink);
+}
+
+.gd-section {
+  padding: 0 20px;
+}
+
+.gd-tabs {
+  margin: 4px 0 8px;
+}
+
+/* ── 무지출 스트릭 배너 ───────────────────── */
+.gd-streak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 20px;
+  padding: 14px 16px;
+  background: var(--gd-accent-weak);
+  border-radius: var(--gd-r-inner);
+}
+
+.gd-streak__ic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  background: var(--gd-card);
+  color: var(--gd-accent);
+}
+
+.gd-streak__txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.gd-streak__main {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gd-accent-ink);
+  letter-spacing: -0.2px;
+}
+
+.gd-streak__main b {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.gd-streak__sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gd-accent);
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.gd-streak__btn {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--gd-accent);
+  color: #fff;
+  font-family: var(--gd-font);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gd-streak__done {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gd-accent-ink);
+}
+
+/* ── 카드 ───────────────────────────────── */
+.gd-card {
+  background: var(--gd-card);
+  border: 1px solid transparent;
+  border-radius: var(--gd-r-card);
+  padding: 20px;
+  margin: 12px 20px;
+  box-shadow: 0 1px 3px rgba(17, 31, 40, 0.04);
+}
+
+.gd-card--accent,
+.gd-card--ready {
+  border-color: var(--gd-accent-line);
+  box-shadow: 0 8px 24px rgba(21, 160, 106, 0.12);
+}
+
+.gd-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.gd-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── 썸네일 ─────────────────────────────── */
+.gd-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--gd-r-inner);
+  object-fit: cover;
+  flex: 0 0 auto;
+  background: var(--gd-fill);
+}
+
+.gd-thumb--ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gd-grey-l);
+}
+
+/* ── 텍스트 ─────────────────────────────── */
+.gd-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.gd-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--gd-fill);
+  color: var(--gd-grey-m);
+}
+
+.gd-pill--accent {
+  background: var(--gd-accent-weak);
+  color: var(--gd-accent-ink);
+}
+
+.gd-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gd-ink);
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gd-price {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gd-ink);
+  letter-spacing: -0.5px;
+}
+
+.gd-muted {
+  color: var(--gd-grey);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gd-note {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gd-accent-ink);
+  line-height: 1.4;
+}
+
+.gd-note--warn {
+  color: #c2851b;
+}
+
+.gd-fields {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── 환산 리스트 ─────────────────────────── */
+.gd-conv {
+  margin-top: 16px;
+  background: var(--gd-fill);
+  border-radius: var(--gd-r-inner);
+  padding: 12px 14px;
+}
+
+.gd-conv__head {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gd-grey);
+  letter-spacing: 0.2px;
+  margin: 2px 2px 4px;
+}
+
+.gd-conv__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.gd-conv__ic {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--gd-card);
+  border: 1px solid var(--gd-line);
+  color: var(--gd-grey-d);
+}
+
+.gd-conv__label {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gd-grey-d);
+}
+
+.gd-conv__count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gd-ink);
+}
+
+.gd-conv__count em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gd-grey);
+  margin-left: 2px;
+}
+
+/* ── 쿨다운 ─────────────────────────────── */
+.gd-cooldown {
+  margin-top: 16px;
+}
+
+.gd-cooldown__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gd-grey-m);
+  margin-bottom: 8px;
+}
+
+.gd-cooldown__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gd-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--gd-line);
+  overflow: hidden;
+}
+
+.gd-track__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gd-accent);
+  transition: width 0.4s ease;
+}
+
+/* ── 결정 ───────────────────────────────── */
+.gd-ask {
+  margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gd-ink);
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+}
+
+.gd-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gd-actions > * {
+  flex: 1;
+}
+
+/* ── 카드 푸터 / 텍스트버튼 ───────────────── */
+.gd-cardfoot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gd-fill);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gd-textbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  font-family: var(--gd-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gd-grey-m);
+  cursor: pointer;
+}
+
+.gd-textbtn--mute {
+  color: var(--gd-grey);
+}
+
+.gd-textbtn--center {
+  margin: 0 auto;
+}
+
+.gd-stack {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── 빈 상태 ────────────────────────────── */
+.gd-empty {
+  text-align: center;
+  color: var(--gd-grey);
+  padding: 52px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.gd-empty__ic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  background: var(--gd-card);
+  color: var(--gd-grey-l);
+  box-shadow: 0 1px 3px rgba(17, 31, 40, 0.05);
+}
+
+/* ── 절약 대시보드 ───────────────────────── */
+.gd-save-hero {
+  text-align: center;
+  padding: 36px 20px 14px;
+}
+
+.gd-save-amount {
+  margin-top: 6px;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--gd-gold);
+  letter-spacing: -1.5px;
+}
+
+.gd-save-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gd-grey-d);
+}
+
+.gd-save-eq svg {
+  color: var(--gd-gold);
+}
+
+.gd-statrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.gd-statrow strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gd-ink);
+}
+
+.gd-hr {
+  height: 1px;
+  background: var(--gd-fill);
+  margin: 14px 0;
+}
+
+/* ── 브랜드 헤더 (MZ) ────────────────────── */
+.gd-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px 10px;
+}
+
+.gd-brand__name {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.1;
+  color: var(--gd-ink);
+}
+
+.gd-brand__name i {
+  font-style: normal;
+  color: var(--gd-accent);
+}
+
+.gd-brand__tag {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gd-accent-weak);
+  color: var(--gd-accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+/* ── 공유 카드 바텀시트 ───────────────────── */
+.gd-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(17, 31, 40, 0.45);
+  animation: gd-fade 0.2s ease;
+}
+
+.gd-sheet__panel {
+  width: 100%;
+  max-width: 480px;
+  background: var(--gd-card);
+  border-radius: 24px 24px 0 0;
+  padding: 14px 20px 28px;
+  animation: gd-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gd-sheet__handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e8eb;
+  margin: 2px auto 18px;
+}
+
+.gd-sheet__card {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+@keyframes gd-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes gd-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
